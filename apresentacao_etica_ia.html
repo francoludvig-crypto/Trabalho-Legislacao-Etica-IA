@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ética e Inteligência Artificial - FMP</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Base e Tipografia */
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+            overflow: hidden; /* Esconde rolagem padrão para agir como slides */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animação do Fundo (Bolas coloridas flutuantes) */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #020617, #0f172a);
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s infinite alternate ease-in-out;
+            opacity: 0.6;
+        }
+        .shape-1 { width: 50vw; height: 50vw; background: #3b82f6; top: -10%; left: -10%; animation-duration: 25s; }
+        .shape-2 { width: 40vw; height: 40vw; background: #8b5cf6; bottom: -10%; right: -10%; animation-duration: 20s; }
+        .shape-3 { width: 30vw; height: 30vw; background: #06b6d4; top: 40%; left: 50%; animation-duration: 30s; transform: translateX(-50%); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, -10%) scale(0.9); }
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 1.5rem;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        /* Lógica dos Slides */
+        .slide-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95) translateY(20px);
+        }
+        .slide-container.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Controles de Navegação */
+        #controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        #slide-indicator {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1.5rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(4px);
+        }
+        
+        /* Destaques de texto */
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fundo Animado -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Container Principal dos Slides -->
+    <main id="presentation">
+
+        <!-- Capa (Adicionada para contexto) -->
+        <section class="slide-container active" id="slide-0">
+            <div class="glass-panel w-full max-w-6xl p-12 md:p-20 text-center flex flex-col items-center justify-center min-h-[70vh]">
+                <i data-lucide="cpu" class="w-24 h-24 mb-8 text-blue-400"></i>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">Ética e Inteligência Artificial</h1>
+                <p class="text-2xl md:text-3xl text-gray-300 mb-12 font-light">Desafios e Regulamentações na Era Digital</p>
+                <div class="mt-auto border-t border-white/20 pt-8 w-full">
+                    <p class="text-xl text-blue-200">Faculdade Municipal de Palhoça - FMP</p>
+                    <p class="text-lg text-gray-400 mt-2">Curso: Análise e Desenvolvimento de Sistemas (ADS)</p>
+                    <p class="text-lg text-gray-400">Disciplina: Legislação em T.I.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 1 -->
+        <section class="slide-container" id="slide-1">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <div class="flex items-center gap-4 mb-10">
+                    <i data-lucide="brain-circuit" class="w-12 h-12 text-blue-400"></i>
+                    <h2 class="text-4xl md:text-5xl font-bold">Introdução & Conceito</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-xl md:text-2xl text-gray-200 leading-relaxed">
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-8 h-8 text-green-400 shrink-0 mt-1"></i>
+                            A Inteligência Artificial transforma processos, decisões e serviços.
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-blue-400 shrink-0 mt-1"></i>
+                            Uso crescente em saúde, educação, finanças e governo.
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="scale" class="w-8 h-8 text-purple-400 shrink-0 mt-1"></i>
+                            Avanço gera benefícios, mas cria profundos desafios éticos e jurídicos.
+                        </p>
+                    </div>
+                    
+                    <div class="glass-card p-8 border-l-4 border-l-purple-500">
+                        <h3 class="text-2xl font-bold text-purple-300 mb-4 uppercase tracking-wider">Questão Central / Reflexão</h3>
+                        <p class="text-3xl md:text-4xl font-light italic leading-tight text-white">
+                            "Não se trata apenas do que a IA <span class="text-blue-400 font-bold">pode</span> fazer, mas do que ela <span class="text-purple-400 font-bold">deve</span> fazer."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide-container" id="slide-2">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center text-gradient">Benefícios da Inteligência Artificial</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-8 flex items-center gap-6">
+                        <div class="bg-blue-500/20 p-4 rounded-full"><i data-lucide="bot" class="w-12 h-12 text-blue-400"></i></div>
+                        <div>
+                            <h3 class="text-3xl font-semibold mb-2">Automação</h3>
+                            <p class="text-xl text-gray-300">Execução de tarefas repetitivas com precisão incansável.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-8 flex items-center gap-6">
+                        <div class="bg-purple-500/20 p-4 rounded-full"><i data-lucide="database-zap" class="w-12 h-12 text-purple-400"></i></div>
+                        <div>
+                            <h3 class="text-3xl font-semibold mb-2">Análise de Dados</h3>
+                            <p class="text-xl text-gray-300">Processamento rápido de grandes volumes de informações (Big Data).</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 flex items-center gap-6">
+                        <div class="bg-green-500/20 p-4 rounded-full"><i data-lucide="lightbulb" class="w-12 h-12 text-green-400"></i></div>
+                        <div>
+                            <h3 class="text-3xl font-semibold mb-2">Tomada de Decisão</h3>
+                            <p class="text-xl text-gray-300">Apoio estratégico baseado em predições e padrões complexos.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 flex items-center gap-6">
+                        <div class="bg-yellow-500/20 p-4 rounded-full"><i data-lucide="arrow-up-right" class="w-12 h-12 text-yellow-400"></i></div>
+                        <div>
+                            <h3 class="text-3xl font-semibold mb-2">Produtividade</h3>
+                            <p class="text-xl text-gray-300">Aumento significativo de eficiência e redução de custos operacionais.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide-container" id="slide-3">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <div class="flex items-center gap-4 mb-10">
+                    <i data-lucide="alert-triangle" class="w-12 h-12 text-red-400"></i>
+                    <h2 class="text-4xl md:text-5xl font-bold">Desafios Éticos da IA</h2>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="glass-card p-8 bg-red-900/10 border-red-500/30">
+                        <h3 class="text-3xl font-bold text-red-300 mb-4 flex items-center gap-3">
+                            <i data-lucide="users-minus" class="w-8 h-8"></i> Principais Riscos
+                        </h3>
+                        <ul class="text-2xl text-gray-200 list-disc list-inside space-y-4 ml-4">
+                            <li>Viés algorítmico e discriminação.</li>
+                            <li>Dificuldade de atribuir responsabilidade por erros gerados pela máquina.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card p-8 border-l-4 border-l-yellow-500">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-4 uppercase">Caso Prático / Exemplo</h3>
+                        <p class="text-2xl text-gray-100 leading-relaxed">
+                            Sistemas de análise de crédito podem reproduzir e amplificar desigualdades sociais caso sejam treinados utilizando dados históricos enviesados, punindo grupos demográficos específicos sem justificativa transparente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide-container" id="slide-4">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-10 text-green-400 flex items-center gap-4">
+                    <i data-lucide="thumbs-up"></i> Regulamentação: Argumentos Favoráveis
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="col-span-2 space-y-6">
+                        <div class="glass-card p-6">
+                            <h3 class="text-2xl font-bold mb-4 text-white">Objetivos da Regulação</h3>
+                            <ul class="text-xl text-gray-300 space-y-3">
+                                <li class="flex items-center gap-2"><i data-lucide="shield-check" class="text-green-400"></i> Proteger direitos fundamentais.</li>
+                                <li class="flex items-center gap-2"><i data-lucide="gavel" class="text-green-400"></i> Reduzir discriminações algorítmicas.</li>
+                                <li class="flex items-center gap-2"><i data-lucide="eye" class="text-green-400"></i> Garantir transparência e auditabilidade.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glass-card p-6">
+                            <h3 class="text-2xl font-bold mb-4 text-white">Benefícios Esperados</h3>
+                            <p class="text-xl text-gray-300 mb-2">✅ Maior confiança social na tecnologia.</p>
+                            <p class="text-xl text-gray-300">✅ Segurança jurídica para seus usuários (Teoricamente).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-8 flex flex-col justify-center items-center text-center bg-blue-900/20 border-blue-500/30">
+                        <i data-lucide="code" class="w-16 h-16 text-blue-400 mb-4"></i>
+                        <h3 class="text-3xl font-bold text-blue-300 mb-4">"Ética by Design"</h3>
+                        <p class="text-xl text-gray-200">
+                            A ética não é um adendo; ela deve ser incorporada <strong class="text-white">desde a linha zero</strong> do desenvolvimento do sistema.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide-container" id="slide-5">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-10 text-orange-400 flex items-center gap-4">
+                    <i data-lucide="thumbs-down"></i> Regulamentação: Contrapontos Críticos
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 h-full">
+                    <div class="glass-card p-8 space-y-6 bg-orange-900/10">
+                        <h3 class="text-3xl font-bold text-white mb-4">Principais Preocupações</h3>
+                        <ul class="text-2xl text-gray-300 space-y-4 list-disc ml-6">
+                            <li>Possibilidade de <strong>excesso regulatório</strong>.</li>
+                            <li>Aumento da burocracia e tributação para desenvolvedores.</li>
+                            <li>Risco de censura prévia ou controle excessivo da informação por parte do Estado.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass-card p-8 space-y-6 border-l-4 border-l-orange-500 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-orange-300 uppercase mb-2">O Debate Atual</h3>
+                        <div class="space-y-6 text-xl text-gray-200">
+                            <p class="p-4 bg-white/5 rounded-lg border border-white/10 italic">
+                                "Quem define o que é um algoritmo 'ético'? Se a própria História nos mostra que o Estado não é uma fonte infalível de moralidade."
+                            </p>
+                            <p class="p-4 bg-white/5 rounded-lg border border-white/10 italic">
+                                "Como evitar que a regulação seja utilizada como ferramenta para restringir conhecimento e frear o desenvolvimento tecnológico?"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide-container" id="slide-6">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-10 text-center">Governança Global</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- UNESCO -->
+                    <div class="glass-card p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <i data-lucide="globe-2" class="w-12 h-12 text-blue-400"></i>
+                            <h3 class="text-3xl font-bold text-white">Papel da UNESCO</h3>
+                        </div>
+                        <ul class="text-2xl text-gray-300 space-y-4">
+                            <li class="flex gap-3"><i data-lucide="check" class="text-blue-400 mt-1"></i> Promoção de princípios globais para a IA.</li>
+                            <li class="flex gap-3"><i data-lucide="check" class="text-blue-400 mt-1"></i> Defesa dos direitos humanos e sustentabilidade.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Contraponto -->
+                    <div class="glass-card p-8 bg-gray-800/50 border-gray-600">
+                        <h3 class="text-2xl font-bold text-red-300 mb-4 flex items-center gap-2">
+                            <i data-lucide="shield-alert"></i> O Grande Contraponto
+                        </h3>
+                        <ul class="text-lg md:text-xl text-gray-300 space-y-3 mb-4 list-disc ml-5">
+                            <li>Imposição de padrões globais que ignoram realidades locais.</li>
+                            <li>Favorecimento de <strong>Big Techs</strong> em detrimento de startups e pequenas organizações.</li>
+                        </ul>
+                        <p class="text-lg text-gray-400 p-4 bg-black/20 rounded border border-white/5 italic">
+                            Analogia à "redução de carbono": Permite que grandes potências globais "fiquem bem na foto", mas priva nações em desenvolvimento de crescerem, mantendo-as sob o status de "País emergente" indefinidamente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide-container" id="slide-7">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center text-center">
+                <i data-lucide="search" class="w-16 h-16 text-cyan-400 mx-auto mb-6"></i>
+                <h2 class="text-5xl font-bold mb-12 text-cyan-300">Transparência</h2>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card p-8">
+                        <i data-lucide="box" class="w-10 h-10 text-gray-400 mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Validar Resultados</h3>
+                        <p class="text-xl text-gray-300 mb-2">A transição da "Caixa-Preta" (obscura) para a "Caixa-Branca" (explicável).</p>
+                        <p class="text-lg text-gray-400">A necessidade de compreender <em>como</em> a IA chegou a determinada decisão.</p>
+                    </div>
+
+                    <div class="glass-card p-8">
+                        <i data-lucide="file-search" class="w-10 h-10 text-blue-400 mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Auditabilidade</h3>
+                        <p class="text-xl text-gray-300">A transparência é o pilar que fortalece a <strong>confiança</strong> do usuário e da sociedade no sistema.</p>
+                    </div>
+
+                    <div class="glass-card p-8">
+                        <i data-lucide="filter" class="w-10 h-10 text-purple-400 mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Mitigação de Vieses</h3>
+                        <p class="text-xl text-gray-300">Depende diretamente de garantir a <strong>qualidade e diversidade</strong> dos dados de treinamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide-container" id="slide-8">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-center">
+                <div class="flex items-center gap-4 mb-10">
+                    <i data-lucide="lock" class="w-12 h-12 text-teal-400"></i>
+                    <h2 class="text-4xl md:text-5xl font-bold">Proteção de Dados & Governança</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="glass-card p-6 flex items-center gap-6">
+                        <div class="bg-teal-500/20 p-4 rounded-full shrink-0"><i data-lucide="file-text" class="w-10 h-10 text-teal-400"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Conformidade Legal</h3>
+                            <p class="text-xl text-gray-300">Adequação estrita à LGPD (Lei Geral de Proteção de Dados).</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 flex items-center gap-6">
+                        <div class="bg-blue-500/20 p-4 rounded-full shrink-0"><i data-lucide="user-check" class="w-10 h-10 text-blue-400"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Responsabilização Humana</h3>
+                            <p class="text-xl text-gray-300">Sistemas de IA de alto risco não devem atuar sem acompanhamento ou supervisão humana (Human-in-the-loop).</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 flex gap-6 bg-purple-900/20 border-purple-500/30">
+                        <div class="bg-purple-500/20 p-4 rounded-full shrink-0 h-fit"><i data-lucide="network" class="w-10 h-10 text-purple-400"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Governança Multidisciplinar</h3>
+                            <p class="text-xl text-gray-300">A construção de sistemas éticos exige a participação conjunta de:</p>
+                            <div class="flex flex-wrap gap-3 mt-3">
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold">Desenvolvedores</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold">Gestores</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold">Juristas</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold">Especialistas em Dados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section class="slide-container" id="slide-9">
+            <div class="glass-panel w-full max-w-6xl p-12 h-[80vh] flex flex-col justify-between">
+                <h2 class="text-5xl font-bold text-center mb-8">Conclusão do Debate</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="glass-card p-8 border-t-4 border-t-green-500 text-center">
+                        <i data-lucide="scale" class="w-12 h-12 text-green-400 mx-auto mb-4"></i>
+                        <h3 class="text-3xl font-bold text-white mb-4">Visão Favorável</h3>
+                        <p class="text-xl text-gray-300">Protege direitos fundamentais perante a máquina.</p>
+                        <p class="text-xl text-gray-300 mt-2">Promove transparência e exige responsabilidade civil.</p>
+                    </div>
+                    
+                    <div class="glass-card p-8 border-t-4 border-t-red-500 text-center">
+                        <i data-lucide="ban" class="w-12 h-12 text-red-400 mx-auto mb-4"></i>
+                        <h3 class="text-3xl font-bold text-white mb-4">Visão Crítica</h3>
+                        <p class="text-xl text-gray-300">Gera burocracia excessiva e atraso competitivo.</p>
+                        <p class="text-xl text-gray-300 mt-2">Restringe severamente a inovação e pesquisa de base.</p>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-8 border-t border-white/20 text-center">
+                    <blockquote class="text-3xl md:text-4xl font-light italic text-blue-200">
+                        "The government is not the solution to our problem, the government is the problem."
+                    </blockquote>
+                    <p class="text-xl font-bold text-gray-400 mt-4">— Ronald Reagan, 1981</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Controles -->
+    <nav id="controls">
+        <button class="nav-btn" id="btn-prev" onclick="prevSlide()" aria-label="Slide Anterior">
+            <i data-lucide="chevron-left"></i>
+        </button>
+        <div id="slide-indicator">0 / 9</div>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()" aria-label="Próximo Slide">
+            <i data-lucide="chevron-right"></i>
+        </button>
+    </nav>
+
+    <script>
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        // Lógica de Slides
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const indicator = document.getElementById('slide-indicator');
+        const totalSlides = slides.length;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            indicator.textContent = `${currentSlide} / ${totalSlides - 1}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Eventos de Teclado (Setas e Espaço)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                prevSlide();
+            }
+        });
+
+        // Suporte a Touch (Swipe) para mobile/tablets
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, false);
+
+        function handleSwipe() {
+            const swipeThreshold = 50; // mínimo de pixels para considerar um swipe
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide(); // swipe esquerda
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide(); // swipe direita
+            }
+        }
+
+        // Inicialização
+        updateSlides();
+    </script>
+</body>
+</html>
